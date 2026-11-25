@@ -10,6 +10,7 @@ import {
 import { RickAndMorty } from './services/rick-and-morty';
 
 import type {
+  Resource,
   ResourceType,
   CharacterStatus,
 } from './models/rick-and-morty.models';
@@ -40,53 +41,56 @@ interface DemoCharacter {
 export class App implements OnInit {
   protected readonly api = inject(RickAndMorty);
 
-  /** Carga los datos iniciales de la aplicación. */
-  ngOnInit(): void {
-    this.api.loadRecords();
-  }
-  protected readonly title = signal('Rick and Morty Explorer');
+  /** Registro seleccionado para mostrar sus detalles. */
+protected readonly selectedRecord = signal<Resource | null>(null);
 
-  protected readonly clickCount = signal(0);
+/** Carga los datos iniciales de la aplicación. */
+ngOnInit(): void {
+this.api.loadRecords();
+}
+protected readonly title = signal('Rick and Morty Explorer');
 
-  protected readonly headerClickCount = signal(0);
+protected readonly clickCount = signal(0);
 
-  protected readonly selectedResource = signal<string | null>(null);
+protected readonly headerClickCount = signal(0);
 
-  protected readonly selectedStatus = signal<string | null>(null);
+protected readonly selectedResource = signal<string | null>(null);
 
-  protected readonly lastSelection = signal('Ninguna');
+protected readonly selectedStatus = signal<string | null>(null);
 
-  protected readonly resourceOptions: SelectOption[] = [
-    { label: 'Characters', value: 'character' },
-    { label: 'Episodes', value: 'episode' },
-    { label: 'Locations', value: 'location' },
-  ];
+protected readonly lastSelection = signal('Ninguna');
 
-  protected readonly statusOptions: SelectOption[] = [
-  { label: 'Alive', value: 'alive' },
-  { label: 'Dead', value: 'dead' },
-  { label: 'Unknown', value: 'unknown' },
+protected readonly resourceOptions: SelectOption[] = [
+{ label: 'Characters', value: 'character' },
+{ label: 'Episodes', value: 'episode' },
+{ label: 'Locations', value: 'location' },
 ];
 
-  /** Incrementa el contador de clics del botón. */
-  onButtonClicked(): void {
-    this.clickCount.update(count => count + 1);
-  }
+protected readonly statusOptions: SelectOption[] = [
+{ label: 'Alive', value: 'alive' },
+{ label: 'Dead', value: 'dead' },
+{ label: 'Unknown', value: 'unknown' },
+];
 
-  /** Incrementa el contador de clics del encabezado. */
-  onCardHeaderClicked(): void {
-    this.headerClickCount.update(count => count + 1);
-  }
+/** Incrementa el contador de clics del botón. */
+onButtonClicked(): void {
+this.clickCount.update(count => count + 1);
+}
 
-  /** Registra la última opción seleccionada. */
-  onSelectChanged(option: SelectOption): void {
-    this.lastSelection.set(option.label);
-  }
-  protected readonly tableColumns: TableColumn[] = [
-  { key: 'id', header: 'ID' },
-  { key: 'name', header: 'Nombre' },
-  { key: 'status', header: 'Estado' },
-  { key: 'species', header: 'Especie' },
+/** Incrementa el contador de clics del encabezado. */
+onCardHeaderClicked(): void {
+this.headerClickCount.update(count => count + 1);
+}
+
+/** Registra la última opción seleccionada. */
+onSelectChanged(option: SelectOption): void {
+this.lastSelection.set(option.label);
+}
+protected readonly tableColumns: TableColumn[] = [
+{ key: 'id', header: 'ID' },
+{ key: 'name', header: 'Nombre' },
+{ key: 'status', header: 'Estado' },
+{ key: 'species', header: 'Especie' },
 ];
 
 /** Cambia el recurso seleccionado. */
@@ -101,60 +105,71 @@ onStatusChanged(option: SelectOption): void {
 
 /** Define las columnas según el recurso seleccionado. */
 protected readonly dynamicColumns = computed<TableColumn[]>(() => {
-  switch (this.api.resource()) {
-    case 'episode':
-      return [
-        { key: 'id', header: 'ID' },
-        { key: 'name', header: 'Nombre' },
-        { key: 'air_date', header: 'Fecha de emisión' },
-        { key: 'episode', header: 'Episodio' },
-      ];
+switch (this.api.resource()) {
+case 'episode':
+return [
+{ key: 'id', header: 'ID' },
+{ key: 'name', header: 'Nombre' },
+{ key: 'air_date', header: 'Fecha de emisión' },
+{ key: 'episode', header: 'Episodio' },
+];
 
-    case 'location':
-      return [
-        { key: 'id', header: 'ID' },
-        { key: 'name', header: 'Nombre' },
-        { key: 'type', header: 'Tipo' },
-        { key: 'dimension', header: 'Dimensión' },
-      ];
+case 'location':
+return [
+{ key: 'id', header: 'ID' },
+{ key: 'name', header: 'Nombre' },
+{ key: 'type', header: 'Tipo' },
+{ key: 'dimension', header: 'Dimensión' },
+];
 
-    default:
-      return [
-        { key: 'id', header: 'ID' },
-        { key: 'name', header: 'Nombre' },
-        { key: 'status', header: 'Estado' },
-        { key: 'species', header: 'Especie' },
-      ];
-  }
+default:
+return [
+{ key: 'id', header: 'ID' },
+{ key: 'name', header: 'Nombre' },
+{ key: 'status', header: 'Estado' },
+{ key: 'species', header: 'Especie' },
+];
+}
 });
 
 protected readonly tableRows = signal<DemoCharacter[]>([
-  {
-    id: 1,
-    name: 'Rick Sanchez',
-    status: 'Alive',
-    species: 'Human',
-  },
-  {
-    id: 2,
-    name: 'Morty Smith',
-    status: 'Alive',
-    species: 'Human',
-  },
-  {
-    id: 3,
-    name: 'Summer Smith',
-    status: 'Alive',
-    species: 'Human',
-  },
+{
+id: 1,
+name: 'Rick Sanchez',
+status: 'Alive',
+species: 'Human',
+},
+{
+id: 2,
+name: 'Morty Smith',
+status: 'Alive',
+species: 'Human',
+},
+{
+id: 3,
+name: 'Summer Smith',
+status: 'Alive',
+species: 'Human',
+},
 ]);
 
 protected readonly lastTableAction = signal('Ninguna');
 
 /** Registra la acción realizada sobre una fila. */
 onTableAction(event: TableAction<DemoCharacter>): void {
-  this.lastTableAction.set(
-    `${event.action}: ${event.row.name}`
-  );
+this.lastTableAction.set(
+`${event.action}: ${event.row.name}`
+);
 }
+/** Procesa la acción de ver un registro. */
+onRecordAction(event: TableAction<Resource>): void {
+if (event.action === 'view') {
+  this.selectedRecord.set(event.row);
+}
+}
+
+/** Cierra el modal de detalles. */
+closeDetails(): void {
+  this.selectedRecord.set(null);
+}   
 }

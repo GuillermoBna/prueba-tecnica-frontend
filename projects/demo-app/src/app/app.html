@@ -85,148 +85,168 @@
       <p>Clics en encabezados: {{ headerClickCount() }}</p>
     </section>
     <!-- Pruebas del componente Select -->
-<section class="space-y-4">
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-green-400">Pruebas del componente ui-select</h2>
 
-  <h2 class="text-2xl font-bold text-green-400">
-    Pruebas del componente ui-select
-  </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ui-select
+          label="Recurso"
+          placeholder="Seleccionar recurso"
+          [options]="resourceOptions"
+          [(value)]="selectedResource"
+          (selectionChange)="onSelectChanged($event)"
+        />
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ui-select
+          label="Estado"
+          placeholder="Seleccionar estado"
+          [options]="statusOptions"
+          [(value)]="selectedStatus"
+          (selectionChange)="onSelectChanged($event)"
+        />
 
-    <ui-select
-      label="Recurso"
-      placeholder="Seleccionar recurso"
-      [options]="resourceOptions"
-      [(value)]="selectedResource"
-      (selectionChange)="onSelectChanged($event)"
-    />
+        <ui-select label="Selector deshabilitado" [options]="resourceOptions" [disabled]="true" />
 
-    <ui-select
-      label="Estado"
-      placeholder="Seleccionar estado"
-      [options]="statusOptions"
-      [(value)]="selectedStatus"
-      (selectionChange)="onSelectChanged($event)"
-    />
+        <ui-select label="Selector cargando" [loading]="true" />
+      </div>
 
-    <ui-select
-      label="Selector deshabilitado"
-      [options]="resourceOptions"
-      [disabled]="true"
-    />
+      <div class="rounded-lg bg-slate-800 p-4 space-y-2">
+        <p>Recurso seleccionado: {{ selectedResource() ?? 'Ninguno' }}</p>
 
-    <ui-select
-      label="Selector cargando"
-      [loading]="true"
-    />
+        <p>Estado seleccionado: {{ selectedStatus() ?? 'Ninguno' }}</p>
 
+        <p>Última selección: {{ lastSelection() }}</p>
+
+        <ui-button
+          label="Restablecer selección"
+          variant="secondary"
+          (clicked)="selectedResource.set(null); selectedStatus.set(null)"
+        />
+      </div>
+    </section>
+
+    <!-- Pruebas del componente Table -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-green-400">Pruebas del componente ui-table</h2>
+
+      <!-- Tabla con datos -->
+      <h3 class="text-xl font-semibold">Tabla con datos</h3>
+
+      <ui-table
+        [columns]="tableColumns"
+        [rows]="tableRows()"
+        (actionTriggered)="onTableAction($event)"
+      />
+
+      <p class="text-slate-300">Última acción: {{ lastTableAction() }}</p>
+
+      <!-- Estado de carga -->
+      <h3 class="text-xl font-semibold">Estado de carga</h3>
+
+      <ui-table [columns]="tableColumns" [loading]="true" />
+
+      <!-- Estado vacío -->
+      <h3 class="text-xl font-semibold">Estado vacío</h3>
+
+      <ui-table [columns]="tableColumns" [rows]="[]" emptyMessage="No se encontraron personajes" />
+
+      <!-- Estado de error -->
+      <h3 class="text-xl font-semibold">Estado de error</h3>
+
+      <ui-table [columns]="tableColumns" errorMessage="No se pudieron cargar los personajes" />
+    </section>
+
+    <!-- Datos reales de la API -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-green-400">Personajes obtenidos desde la API</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <ui-select
+          label="Recurso"
+          placeholder="Seleccionar recurso"
+          [options]="resourceOptions"
+          [value]="api.resource()"
+          (selectionChange)="onResourceChanged($event)"
+        />
+
+        <ui-select
+          label="Estado"
+          placeholder="Todos los estados"
+          [options]="statusOptions"
+          [value]="api.status()"
+          [disabled]="api.resource() !== 'character'"
+          (selectionChange)="onStatusChanged($event)"
+        />
+      </div>
+
+      <p class="text-slate-300">Registros obtenidos: {{ api.records().length }}</p>
+
+      <ui-table
+        [columns]="dynamicColumns()"
+        [rows]="api.records()"
+        [loading]="api.loading()"
+        [errorMessage]="api.error()"
+        emptyMessage="No se encontraron registros"
+        (actionTriggered)="onRecordAction($event)"
+      />
+    </section>
   </div>
 
-  <div class="rounded-lg bg-slate-800 p-4 space-y-2">
+  @if (selectedRecord(); as record) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+      <div
+        class="w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Detalles del registro"
+      >
+        <ui-card [title]="record.name" subtitle="Detalles del registro" elevation="raised">
+          
+          <div class="space-y-3">
+            <p><strong>ID:</strong> {{ record.id }}</p>
+            <p><strong>Nombre:</strong> {{ record.name }}</p>
 
-    <p>
-      Recurso seleccionado: {{ selectedResource() ?? 'Ninguno' }}
-    </p>
+            <!-- Detalles del personaje -->
+            @if ('status' in record) {
+              <img [src]="record.image" [alt]="record.name" class="w-40 rounded-xl mx-auto mb-4" />
 
-    <p>
-      Estado seleccionado: {{ selectedStatus() ?? 'Ninguno' }}
-    </p>
+              <p><strong>Estado:</strong> {{ record.status }}</p>
+              <p><strong>Especie:</strong> {{ record.species }}</p>
+              <p><strong>Tipo:</strong> {{ record.type || 'No especificado' }}</p>
+              <p><strong>Género:</strong> {{ record.gender }}</p>
+              <p><strong>Origen:</strong> {{ record.origin.name }}</p>
+              <p><strong>Ubicación:</strong> {{ record.location.name }}</p>
+              <p><strong>Episodios:</strong> {{ record.episode.length }}</p>
+            }
 
-    <p>
-      Última selección: {{ lastSelection() }}
-    </p>
+            <!-- Detalles del episodio -->
+            @if ('air_date' in record) {
+              <p><strong>Fecha de emisión:</strong> {{ record.air_date }}</p>
+              <p><strong>Episodio:</strong> {{ record.episode }}</p>
+              <p><strong>Personajes:</strong> {{ record.characters.length }}</p>
+            }
 
-    <ui-button
-      label="Restablecer selección"
-      variant="secondary"
-      (clicked)="selectedResource.set(null); selectedStatus.set(null)"
-    />
+            <!-- Detalles de la ubicación -->
+            @if ('dimension' in record) {
+              <p><strong>Tipo:</strong> {{ record.type }}</p>
+              <p><strong>Dimensión:</strong> {{ record.dimension }}</p>
+              <p><strong>Residentes:</strong> {{ record.residents.length }}</p>
+            }
 
-  </div>
+            <!-- Información común -->
+            <p><strong>Fecha de creación:</strong> {{ record.created }}</p>
 
-</section>
+            <p class="break-all">
+              <strong>URL:</strong>
+              {{ record.url }}
+            </p>
+          </div>
 
-<!-- Pruebas del componente Table -->
-<section class="space-y-6">
-  <h2 class="text-2xl font-bold text-green-400">
-    Pruebas del componente ui-table
-  </h2>
-
-  <!-- Tabla con datos -->
-  <h3 class="text-xl font-semibold">Tabla con datos</h3>
-
-  <ui-table
-    [columns]="tableColumns"
-    [rows]="tableRows()"
-    (actionTriggered)="onTableAction($event)"
-  />
-
-  <p class="text-slate-300">
-    Última acción: {{ lastTableAction() }}
-  </p>
-
-  <!-- Estado de carga -->
-  <h3 class="text-xl font-semibold">Estado de carga</h3>
-
-  <ui-table
-    [columns]="tableColumns"
-    [loading]="true"
-  />
-
-  <!-- Estado vacío -->
-  <h3 class="text-xl font-semibold">Estado vacío</h3>
-
-  <ui-table
-    [columns]="tableColumns"
-    [rows]="[]"
-    emptyMessage="No se encontraron personajes"
-  />
-
-  <!-- Estado de error -->
-  <h3 class="text-xl font-semibold">Estado de error</h3>
-
-  <ui-table
-    [columns]="tableColumns"
-    errorMessage="No se pudieron cargar los personajes"
-  />
-</section>
-
-<!-- Datos reales de la API -->
-<section class="space-y-4">
-  <h2 class="text-2xl font-bold text-green-400">
-    Personajes obtenidos desde la API
-  </h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-  <ui-select
-    label="Recurso"
-    placeholder="Seleccionar recurso"
-    [options]="resourceOptions"
-    [value]="api.resource()"
-    (selectionChange)="onResourceChanged($event)"
-  />
-
-  <ui-select
-    label="Estado"
-    placeholder="Todos los estados"
-    [options]="statusOptions"
-    [value]="api.status()"
-    [disabled]="api.resource() !== 'character'"
-    (selectionChange)="onStatusChanged($event)"
-  />
-</div>
-
-  <p class="text-slate-300">
-    Registros obtenidos: {{ api.records().length }}
-  </p>
-
-  <ui-table
-    [columns]="dynamicColumns()"
-    [rows]="api.records()"
-    [loading]="api.loading()"
-    [errorMessage]="api.error()"
-    emptyMessage="No se encontraron registros"
-  />
-</section>
-  </div>
+          <div class="mt-6 flex justify-end">
+            <ui-button label="Cerrar" variant="secondary" (clicked)="closeDetails()" />
+          </div>
+        </ui-card>
+      </div>
+    </div>
+  }
 </main>
