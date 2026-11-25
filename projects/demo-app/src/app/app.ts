@@ -4,13 +4,25 @@ import {
   signal,
 } from '@angular/core';
 
-import { Button, Card, Select } from 'ui-lib';
-import type { SelectOption } from 'ui-lib';
+import { Button, Card, Select, Table } from 'ui-lib';
+
+import type {
+  SelectOption,
+  TableColumn,
+  TableAction,
+} from 'ui-lib';
+
+interface DemoCharacter {
+  id: number;
+  name: string;
+  status: string;
+  species: string;
+}
 
 @Component({
   selector: 'ui-root',
   standalone: true,
-  imports: [Button, Card, Select],
+  imports: [Button, Card, Select, Table],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,10 +47,10 @@ export class App {
   ];
 
   protected readonly statusOptions: SelectOption[] = [
-    { label: 'Alive', value: 'alive' },
-    { label: 'Dead', value: 'dead' },
-    { label: 'Unknown', value: 'unknown' },
-  ];
+  { label: 'Alive', value: 'alive' },
+  { label: 'Dead', value: 'dead' },
+  { label: 'Unknown', value: 'unknown' },
+];
 
   /** Incrementa el contador de clics del botón. */
   onButtonClicked(): void {
@@ -54,4 +66,40 @@ export class App {
   onSelectChanged(option: SelectOption): void {
     this.lastSelection.set(option.label);
   }
+  protected readonly tableColumns: TableColumn[] = [
+  { key: 'id', header: 'ID' },
+  { key: 'name', header: 'Nombre' },
+  { key: 'status', header: 'Estado' },
+  { key: 'species', header: 'Especie' },
+];
+
+protected readonly tableRows = signal<DemoCharacter[]>([
+  {
+    id: 1,
+    name: 'Rick Sanchez',
+    status: 'Alive',
+    species: 'Human',
+  },
+  {
+    id: 2,
+    name: 'Morty Smith',
+    status: 'Alive',
+    species: 'Human',
+  },
+  {
+    id: 3,
+    name: 'Summer Smith',
+    status: 'Alive',
+    species: 'Human',
+  },
+]);
+
+protected readonly lastTableAction = signal('Ninguna');
+
+/** Registra la acción realizada sobre una fila. */
+onTableAction(event: TableAction<DemoCharacter>): void {
+  this.lastTableAction.set(
+    `${event.action}: ${event.row.name}`
+  );
+}
 }

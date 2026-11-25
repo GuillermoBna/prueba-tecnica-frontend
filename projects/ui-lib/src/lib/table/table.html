@@ -1,0 +1,73 @@
+<div class="overflow-x-auto rounded-xl border border-slate-700">
+  <table class="w-full text-left text-sm text-slate-200" [attr.aria-busy]="loading()">
+    <thead class="bg-slate-800 text-slate-300">
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th scope="col" class="px-5 py-4 font-semibold">
+            {{ column.header }}
+          </th>
+        }
+
+        <th scope="col" class="px-5 py-4 font-semibold">Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y divide-slate-700">
+      @if (loading()) {
+        @for (item of [1, 2, 3, 4, 5]; track item) {
+          <tr class="animate-pulse">
+            @for (column of columns(); track column.key) {
+              <td class="px-5 py-4">
+                <div class="h-4 rounded bg-slate-700"></div>
+              </td>
+            }
+
+            <td class="px-5 py-4">
+              <div class="h-8 rounded bg-slate-700"></div>
+            </td>
+          </tr>
+        }
+      } @else if (errorMessage()) {
+        <tr>
+          <td [attr.colspan]="columns().length + 1" class="px-5 py-10 text-center text-red-400">
+            <p role="alert">{{ errorMessage() }}</p>
+          </td>
+        </tr>
+      } @else if (rows().length === 0) {
+        <tr>
+          <td [attr.colspan]="columns().length + 1" class="px-5 py-10 text-center text-slate-400">
+            {{ emptyMessage() }}
+          </td>
+        </tr>
+      } @else {
+        @for (row of rows(); track row) {
+          <tr class="transition-colors hover:bg-slate-800">
+            @for (column of columns(); track column.key) {
+              <td class="px-5 py-4">
+                {{ getCellValue(row, column.key) }}
+              </td>
+            }
+
+            <td class="px-5 py-4">
+              <div class="flex flex-wrap gap-2">
+                <ui-button
+                  label="Ver"
+                  variant="primary"
+                  size="sm"
+                  (clicked)="onAction('view', row)"
+                />
+
+                <ui-button
+                  label="Eliminar"
+                  variant="danger"
+                  size="sm"
+                  (clicked)="onAction('delete', row)"
+                />
+              </div>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

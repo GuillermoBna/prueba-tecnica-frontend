@@ -145,5 +145,50 @@
   </div>
 
 </section>
+
+<!-- Pruebas del componente Table -->
+<section class="space-y-6">
+  <h2 class="text-2xl font-bold text-green-400">
+    Pruebas del componente ui-table
+  </h2>
+
+  <!-- Tabla con datos -->
+  <h3 class="text-xl font-semibold">Tabla con datos</h3>
+
+  <ui-table
+    [columns]="tableColumns"
+    [rows]="tableRows()"
+    (actionTriggered)="onTableAction($event)"
+  />
+
+  <p class="text-slate-300">
+    Última acción: {{ lastTableAction() }}
+  </p>
+
+  <!-- Estado de carga -->
+  <h3 class="text-xl font-semibold">Estado de carga</h3>
+
+  <ui-table
+    [columns]="tableColumns"
+    [loading]="true"
+  />
+
+  <!-- Estado vacío -->
+  <h3 class="text-xl font-semibold">Estado vacío</h3>
+
+  <ui-table
+    [columns]="tableColumns"
+    [rows]="[]"
+    emptyMessage="No se encontraron personajes"
+  />
+
+  <!-- Estado de error -->
+  <h3 class="text-xl font-semibold">Estado de error</h3>
+
+  <ui-table
+    [columns]="tableColumns"
+    errorMessage="No se pudieron cargar los personajes"
+  />
+</section>
   </div>
 </main>
