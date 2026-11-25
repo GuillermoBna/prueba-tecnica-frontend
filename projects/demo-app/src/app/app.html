@@ -1,13 +1,10 @@
 <main class="min-h-screen bg-slate-950 text-white p-8">
   <div class="max-w-4xl mx-auto space-y-8">
-
     <h1 class="text-4xl font-bold text-green-400">
       {{ title() }}
     </h1>
 
-    <p class="text-slate-400">
-      Pruebas del componente ui-button
-    </p>
+    <p class="text-slate-400">Pruebas del componente ui-button</p>
 
     <!-- Variantes -->
     <section class="space-y-4">
@@ -46,13 +43,46 @@
     <section class="space-y-4">
       <h2 class="text-xl font-semibold">Eventos</h2>
 
-      <ui-button
-        label="Presionar botón"
-        (clicked)="onButtonClicked()"
-      />
+      <ui-button label="Presionar botón" (clicked)="onButtonClicked()" />
 
       <p>Clics registrados: {{ clickCount() }}</p>
     </section>
+    <!-- Pruebas del componente Card -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-green-400">Pruebas del componente ui-card</h2>
 
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ui-card
+          title="Rick Sanchez"
+          subtitle="Personaje"
+          elevation="flat"
+          (headerClicked)="onCardHeaderClicked()"
+        >
+          <p>Especie: Human</p>
+          <p>Estado: Alive</p>
+        </ui-card>
+
+        <ui-card
+          title="Morty Smith"
+          subtitle="Personaje"
+          elevation="raised"
+          (headerClicked)="onCardHeaderClicked()"
+        >
+          <p>Especie: Human</p>
+          <p>Estado: Alive</p>
+
+          <div class="mt-4">
+            <ui-button label="Ver detalles" (clicked)="onButtonClicked()" />
+          </div>
+        </ui-card>
+
+        <ui-card title="Earth (C-137)" elevation="outlined" (headerClicked)="onCardHeaderClicked()">
+          <p>Tipo: Planet</p>
+          <p>Dimensión: C-137</p>
+        </ui-card>
+      </div>
+
+      <p>Clics en encabezados: {{ headerClickCount() }}</p>
+    </section>
   </div>
 </main>

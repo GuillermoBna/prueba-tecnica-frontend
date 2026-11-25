@@ -1,0 +1,25 @@
+<article class="rounded-xl bg-slate-800 text-white overflow-hidden" [class]="cardClasses()">
+  <header class="border-b border-slate-700">
+    <h2>
+      <button
+        type="button"
+        class="w-full p-5 text-left hover:bg-slate-700 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-400"
+        (click)="onHeaderClick()"
+      >
+        <span class="block text-xl font-bold">
+          {{ title() }}
+        </span>
+
+        @if (subtitle()) {
+          <span class="block mt-1 text-sm text-slate-400">
+            {{ subtitle() }}
+          </span>
+        }
+      </button>
+    </h2>
+  </header>
+
+  <div class="p-5">
+    <ng-content></ng-content>
+  </div>
+</article>
