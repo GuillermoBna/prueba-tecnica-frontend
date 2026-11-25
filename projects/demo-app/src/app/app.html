@@ -1,17 +1,58 @@
-<div class="min-h-screen bg-slate-950 flex items-center justify-center">
-  <div class="text-center">
+<main class="min-h-screen bg-slate-950 text-white p-8">
+  <div class="max-w-4xl mx-auto space-y-8">
 
     <h1 class="text-4xl font-bold text-green-400">
-      Rick and Morty Explorer
+      {{ title() }}
     </h1>
 
-    <p class="mt-4 text-slate-300">
-      Angular + TypeScript + Tailwind CSS v3
+    <p class="text-slate-400">
+      Pruebas del componente ui-button
     </p>
 
-    <button class="mt-6 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600">
-      Comenzar
-    </button>
+    <!-- Variantes -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold">Variantes</h2>
+
+      <div class="flex flex-wrap gap-4">
+        <ui-button label="Primary" variant="primary" />
+        <ui-button label="Secondary" variant="secondary" />
+        <ui-button label="Danger" variant="danger" />
+      </div>
+    </section>
+
+    <!-- Tamaños -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold">Tamaños</h2>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <ui-button label="Small" size="sm" />
+        <ui-button label="Medium" size="md" />
+        <ui-button label="Large" size="lg" />
+      </div>
+    </section>
+
+    <!-- Estados -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold">Estados</h2>
+
+      <div class="flex flex-wrap gap-4">
+        <ui-button label="Normal" />
+        <ui-button label="Disabled" [disabled]="true" />
+        <ui-button label="Loading" [loading]="true" />
+      </div>
+    </section>
+
+    <!-- Eventos -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-semibold">Eventos</h2>
+
+      <ui-button
+        label="Presionar botón"
+        (clicked)="onButtonClicked()"
+      />
+
+      <p>Clics registrados: {{ clickCount() }}</p>
+    </section>
 
   </div>
-</div>
+</main>
