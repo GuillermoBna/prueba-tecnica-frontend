@@ -190,5 +190,43 @@
     errorMessage="No se pudieron cargar los personajes"
   />
 </section>
+
+<!-- Datos reales de la API -->
+<section class="space-y-4">
+  <h2 class="text-2xl font-bold text-green-400">
+    Personajes obtenidos desde la API
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <ui-select
+    label="Recurso"
+    placeholder="Seleccionar recurso"
+    [options]="resourceOptions"
+    [value]="api.resource()"
+    (selectionChange)="onResourceChanged($event)"
+  />
+
+  <ui-select
+    label="Estado"
+    placeholder="Todos los estados"
+    [options]="statusOptions"
+    [value]="api.status()"
+    [disabled]="api.resource() !== 'character'"
+    (selectionChange)="onStatusChanged($event)"
+  />
+</div>
+
+  <p class="text-slate-300">
+    Registros obtenidos: {{ api.records().length }}
+  </p>
+
+  <ui-table
+    [columns]="dynamicColumns()"
+    [rows]="api.records()"
+    [loading]="api.loading()"
+    [errorMessage]="api.error()"
+    emptyMessage="No se encontraron registros"
+  />
+</section>
   </div>
 </main>

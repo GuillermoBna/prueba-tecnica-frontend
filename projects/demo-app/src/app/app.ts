@@ -2,7 +2,17 @@ import {
   ChangeDetectionStrategy,
   Component,
   signal,
+  inject,
+  OnInit,
+  computed,
 } from '@angular/core';
+
+import { RickAndMorty } from './services/rick-and-morty';
+
+import type {
+  ResourceType,
+  CharacterStatus,
+} from './models/rick-and-morty.models';
 
 import { Button, Card, Select, Table } from 'ui-lib';
 
@@ -27,7 +37,13 @@ interface DemoCharacter {
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {
+export class App implements OnInit {
+  protected readonly api = inject(RickAndMorty);
+
+  /** Carga los datos iniciales de la aplicación. */
+  ngOnInit(): void {
+    this.api.loadRecords();
+  }
   protected readonly title = signal('Rick and Morty Explorer');
 
   protected readonly clickCount = signal(0);
@@ -72,6 +88,45 @@ export class App {
   { key: 'status', header: 'Estado' },
   { key: 'species', header: 'Especie' },
 ];
+
+/** Cambia el recurso seleccionado. */
+onResourceChanged(option: SelectOption): void {
+  this.api.setResource(option.value as ResourceType);
+}
+
+/** Cambia el filtro de estado. */
+onStatusChanged(option: SelectOption): void {
+  this.api.setStatus(option.value as CharacterStatus);
+}
+
+/** Define las columnas según el recurso seleccionado. */
+protected readonly dynamicColumns = computed<TableColumn[]>(() => {
+  switch (this.api.resource()) {
+    case 'episode':
+      return [
+        { key: 'id', header: 'ID' },
+        { key: 'name', header: 'Nombre' },
+        { key: 'air_date', header: 'Fecha de emisión' },
+        { key: 'episode', header: 'Episodio' },
+      ];
+
+    case 'location':
+      return [
+        { key: 'id', header: 'ID' },
+        { key: 'name', header: 'Nombre' },
+        { key: 'type', header: 'Tipo' },
+        { key: 'dimension', header: 'Dimensión' },
+      ];
+
+    default:
+      return [
+        { key: 'id', header: 'ID' },
+        { key: 'name', header: 'Nombre' },
+        { key: 'status', header: 'Estado' },
+        { key: 'species', header: 'Especie' },
+      ];
+  }
+});
 
 protected readonly tableRows = signal<DemoCharacter[]>([
   {
