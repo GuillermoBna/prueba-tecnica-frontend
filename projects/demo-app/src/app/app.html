@@ -84,5 +84,66 @@
 
       <p>Clics en encabezados: {{ headerClickCount() }}</p>
     </section>
+    <!-- Pruebas del componente Select -->
+<section class="space-y-4">
+
+  <h2 class="text-2xl font-bold text-green-400">
+    Pruebas del componente ui-select
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <ui-select
+      label="Recurso"
+      placeholder="Seleccionar recurso"
+      [options]="resourceOptions"
+      [(value)]="selectedResource"
+      (selectionChange)="onSelectChanged($event)"
+    />
+
+    <ui-select
+      label="Estado"
+      placeholder="Seleccionar estado"
+      [options]="statusOptions"
+      [(value)]="selectedStatus"
+      (selectionChange)="onSelectChanged($event)"
+    />
+
+    <ui-select
+      label="Selector deshabilitado"
+      [options]="resourceOptions"
+      [disabled]="true"
+    />
+
+    <ui-select
+      label="Selector cargando"
+      [loading]="true"
+    />
+
+  </div>
+
+  <div class="rounded-lg bg-slate-800 p-4 space-y-2">
+
+    <p>
+      Recurso seleccionado: {{ selectedResource() ?? 'Ninguno' }}
+    </p>
+
+    <p>
+      Estado seleccionado: {{ selectedStatus() ?? 'Ninguno' }}
+    </p>
+
+    <p>
+      Última selección: {{ lastSelection() }}
+    </p>
+
+    <ui-button
+      label="Restablecer selección"
+      variant="secondary"
+      (clicked)="selectedResource.set(null); selectedStatus.set(null)"
+    />
+
+  </div>
+
+</section>
   </div>
 </main>
