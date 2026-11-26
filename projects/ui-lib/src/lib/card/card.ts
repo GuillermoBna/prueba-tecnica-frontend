@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output, computed } from '@angular/core';
+
+/** Estilos de elevación disponibles para la tarjeta. */
 export type CardElevation = 'flat' | 'raised' | 'outlined';
 @Component({
   selector: 'ui-card',

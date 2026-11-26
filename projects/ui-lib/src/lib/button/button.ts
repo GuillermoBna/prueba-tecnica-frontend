@@ -1,7 +1,17 @@
-import { ChangeDetectionStrategy, Component, input, output, computed } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+  computed,
+} from '@angular/core';
+
+/** Variantes visuales disponibles para el botón. */
 export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
+/** Tamaños disponibles para el botón. */
 export type ButtonSize = 'sm' | 'md' | 'lg';
+
 @Component({
   selector: 'ui-button',
   standalone: true,
@@ -30,21 +40,21 @@ export class Button {
   readonly clicked = output<void>();
 
   /** Calcula las clases CSS según la variante y el tamaño. */
-readonly buttonClasses = computed(() => {
-  const variants = {
-    primary: 'bg-green-600 hover:bg-green-700 text-white',
-    secondary: 'bg-slate-600 hover:bg-slate-700 text-white',
-    danger: 'bg-red-600 hover:bg-red-700 text-white',
-  };
+  readonly buttonClasses = computed(() => {
+    const variants = {
+      primary: 'bg-green-600 hover:bg-green-700 text-white',
+      secondary: 'bg-slate-600 hover:bg-slate-700 text-white',
+      danger: 'bg-red-600 hover:bg-red-700 text-white',
+    };
 
-  const sizes = {
-    sm: 'px-3 py-1.5 text-sm',
-    md: 'px-4 py-2 text-base',
-    lg: 'px-6 py-3 text-lg',
-  };
+    const sizes = {
+      sm: 'px-3 py-1.5 text-sm',
+      md: 'px-4 py-2 text-base',
+      lg: 'px-6 py-3 text-lg',
+    };
 
-  return `${variants[this.variant()]} ${sizes[this.size()]}`;
-});
+    return `${variants[this.variant()]} ${sizes[this.size()]}`;
+  });
 
   /** Emite el evento si el botón está habilitado y no está cargando. */
   onClick(): void {

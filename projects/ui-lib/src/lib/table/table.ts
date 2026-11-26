@@ -48,7 +48,12 @@ export class Table<T extends object> {
   /** Evento emitido al ejecutar una acción sobre una fila. */
   readonly actionTriggered = output<TableAction<T>>();
 
-  /** Obtiene el valor de una celda según su columna. */
+  /**
+ * Obtiene el valor de una celda según su columna.
+ * @param row Registro correspondiente a la fila.
+ * @param key Propiedad del registro que se desea mostrar.
+ * @returns Valor de la celda convertido en texto.
+ */
   getCellValue(row: T, key: string): string {
     const value: unknown = row[key as keyof T];
 
@@ -59,7 +64,11 @@ export class Table<T extends object> {
     return String(value);
   }
 
-  /** Emite la acción y el registro correspondiente. */
+  /**
+ * Emite la acción y el registro correspondiente.
+ * @param action Acción solicitada por el usuario.
+ * @param row Registro sobre el que se realiza la acción.
+ */
   onAction(action: 'view' | 'delete', row: T): void {
     this.actionTriggered.emit({ action, row });
   }

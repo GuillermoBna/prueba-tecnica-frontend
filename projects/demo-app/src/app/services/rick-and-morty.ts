@@ -34,14 +34,20 @@ export class RickAndMorty {
   /** Mensaje de error de la última petición. */
   readonly error = signal<string | null>(null);
 
-  /** Cambia el recurso y restablece el filtro. */
+  /**
+   * Cambia el recurso y restablece el filtro.
+   * @param resource Recurso que se desea consultar.
+   */
   setResource(resource: ResourceType): void {
     this.resource.set(resource);
     this.status.set(null);
     this.loadRecords();
   }
 
-  /** Actualiza el filtro de estado de los personajes. */
+  /**
+   * Actualiza el filtro de estado de los personajes.
+   * @param status Estado seleccionado o null para consultar todos.
+   */
   setStatus(status: CharacterStatus | null): void {
     if (this.resource() !== 'character') {
       return;
@@ -68,10 +74,7 @@ export class RickAndMorty {
     }
 
     this.activeRequest = this.http
-      .get<ApiResponse<Resource>>(
-        `${this.apiUrl}/${this.resource()}`,
-        { params }
-      )
+      .get<ApiResponse<Resource>>(`${this.apiUrl}/${this.resource()}`, { params })
       .subscribe({
         next: (response) => {
           this.records.set(response.results);
@@ -81,9 +84,7 @@ export class RickAndMorty {
           this.records.set([]);
 
           if (error.status !== 404) {
-            this.error.set(
-              'No se pudieron cargar los datos. Inténtalo nuevamente.'
-            );
+            this.error.set('No se pudieron cargar los datos. Inténtalo nuevamente.');
           }
 
           this.loading.set(false);

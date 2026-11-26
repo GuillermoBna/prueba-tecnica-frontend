@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-  model,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, model } from '@angular/core';
 
 /** Representa una opción del selector. */
 export interface SelectOption {
@@ -21,7 +15,7 @@ export interface SelectOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Select {
-   /** Contador compartido entre las instancias del componente. */
+  /** Contador compartido entre las instancias del componente. */
   private static nextId = 0;
 
   /** Identificador único del selector. */
@@ -48,15 +42,16 @@ export class Select {
   /** Evento emitido cuando se selecciona una opción. */
   readonly selectionChange = output<SelectOption>();
 
-  /** Actualiza el valor y emite la opción seleccionada. */
+  /**
+   * Actualiza el valor y emite la opción seleccionada.
+   * @param selectedValue Valor seleccionado por el usuario.
+   */
   onSelectionChange(selectedValue: string): void {
     if (this.disabled() || this.loading()) {
       return;
     }
 
-    const selectedOption = this.options().find(
-      option => option.value === selectedValue
-    );
+    const selectedOption = this.options().find((option) => option.value === selectedValue);
 
     if (selectedOption) {
       this.value.set(selectedOption.value);
