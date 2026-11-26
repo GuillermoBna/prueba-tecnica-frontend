@@ -78,9 +78,9 @@
 
         <ui-select
           label="Estado"
-          placeholder="Todos los estados"
+          placeholder="Selecciona un estado"
           [options]="statusOptions"
-          [value]="api.status()"
+        [value]="api.status() ?? 'all'"
           [disabled]="api.resource() !== 'character'"
           (selectionChange)="onStatusChanged($event)"
         />

@@ -50,11 +50,12 @@ export class App implements OnInit {
   ];
 
   /** Estados disponibles para filtrar personajes. */
-  protected readonly statusOptions: SelectOption[] = [
-    { label: 'Vivo', value: 'alive' },
-    { label: 'Muerto', value: 'dead' },
-    { label: 'Desconocido', value: 'unknown' },
-  ];
+protected readonly statusOptions: SelectOption[] = [
+  { label: 'Todos los estados', value: 'all' },
+  { label: 'Vivo', value: 'alive' },
+  { label: 'Muerto', value: 'dead' },
+  { label: 'Desconocido', value: 'unknown' },
+];
 
   // Columnas dinámicas
 
@@ -109,8 +110,13 @@ export class App implements OnInit {
    * @param option Estado seleccionado por el usuario.
    */
   onStatusChanged(option: SelectOption): void {
-    this.api.setStatus(option.value as CharacterStatus);
+  if (option.value === 'all') {
+    this.api.setStatus(null);
+    return;
   }
+
+  this.api.setStatus(option.value as CharacterStatus);
+}
 
   // Gestión de acciones
 
