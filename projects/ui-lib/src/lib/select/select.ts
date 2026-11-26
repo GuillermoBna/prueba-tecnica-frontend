@@ -21,6 +21,12 @@ export interface SelectOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Select {
+   /** Contador compartido entre las instancias del componente. */
+  private static nextId = 0;
+
+  /** Identificador único del selector. */
+  protected readonly selectId = `ui-select-${++Select.nextId}`;
+
   /** Opciones disponibles en el selector. */
   readonly options = input<SelectOption[]>([]);
 

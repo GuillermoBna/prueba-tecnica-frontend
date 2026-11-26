@@ -1,33 +1,35 @@
-<label class="flex flex-col gap-2">
-  <span class="text-sm font-medium text-slate-200">
+<label [attr.for]="selectId" class="flex flex-col gap-2">
+<span class="text-sm font-medium text-slate-200">
     {{ label() }}
-  </span>
+</span>
 
-  <div class="relative">
+<div class="relative">
     <select
-      #selectElement
-      class="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-white transition-colors hover:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500 disabled:cursor-not-allowed disabled:opacity-50"
-      [value]="value() ?? ''"
-      [disabled]="disabled() || loading()"
-      [attr.aria-busy]="loading()"
-      (change)="onSelectionChange(selectElement.value)"
+    #selectElement
+    [id]="selectId"
+    [attr.name]="selectId"
+    class="w-full rounded-lg border border-slate-600 bg-slate-800 px-4 py-3 text-white transition-colors hover:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500 disabled:cursor-not-allowed disabled:opacity-50"
+    [value]="value() ?? ''"
+    [disabled]="disabled() || loading()"
+    [attr.aria-busy]="loading()"
+    (change)="onSelectionChange(selectElement.value)"
     >
-      <option value="" disabled>
+    <option value="" disabled>
         {{ loading() ? 'Cargando...' : placeholder() }}
-      </option>
+    </option>
 
-      @for (option of options(); track option.value) {
+    @for (option of options(); track option.value) {
         <option [value]="option.value" [selected]="option.value === value()">
-          {{ option.label }}
+        {{ option.label }}
         </option>
-      }
+    }
     </select>
 
     @if (loading()) {
-      <span
+    <span
         class="absolute right-8 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin rounded-full border-2 border-green-400 border-t-transparent"
         aria-hidden="true"
-      ></span>
+    ></span>
     }
-  </div>
+</div>
 </label>
