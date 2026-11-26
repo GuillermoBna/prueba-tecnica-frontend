@@ -1240,20 +1240,20 @@ Algunos commits representativos son:
 
 | Commit | Descripción |
 |---|---|
-| 38e9f6d | chore: initialize angular workspace |
-| 9b0f057 | feat: implement reusable card component |
-| 5fc3eb3 | feat: implement reusable select component |
-| cdb64f4 | feat: implement reusable table component |
-| 97250f3 | feat: integrate Rick and Morty API with dynamic filters |
-| 5448926 | feat: implement dynamic resource detail modal |
-| 44d03b3 | fix: improve select accessibility with unique identifiers |
-| a262982 | fix: allow resetting character status filter |
-| 45dc7de | refactor: remove unused default library component |
-| c928aa0 | docs: improve JSDoc and code formatting |
-| 524ebe9 | feat: display complete resource details in modals |
-| 4deb683 | test: add comprehensive unit tests for UI components |
-| 5e32ad3 | test: add HTTP service and application integration tests |
-| 9d5e2e2 | docs: add comprehensive project and component API documentation |
+| 3c6119b | chore: initialize angular workspace |
+| bee6fd6 | feat: implement reusable card component |
+| 5da8534 | feat: implement reusable select component |
+| 1ee7b0b | feat: implement reusable table component |
+| 84b2c96 | feat: integrate Rick and Morty API with dynamic filters |
+| 4e054f4 | feat: implement dynamic resource detail modal |
+| ac3590b | fix: improve select accessibility with unique identifiers |
+| fe5ae3a | fix: allow resetting character status filter |
+| 7b4c7dd | refactor: remove unused default library component |
+| dcc0eb8 | docs: improve JSDoc and code formatting |
+| 1fd1540 | feat: display complete resource details in modals |
+| c22a581 | test: add comprehensive unit tests for UI components |
+| 14104cf | test: add HTTP service and application integration tests |
+| 7f9f3f2 | docs: add comprehensive project and component API documentation |
 
 El historial completo puede consultarse mediante:
 
