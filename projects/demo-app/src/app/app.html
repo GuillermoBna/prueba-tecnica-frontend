@@ -80,7 +80,7 @@
           label="Estado"
           placeholder="Selecciona un estado"
           [options]="statusOptions"
-        [value]="api.status() ?? 'all'"
+          [value]="api.status() ?? 'all'"
           [disabled]="api.resource() !== 'character'"
           (selectionChange)="onStatusChanged($event)"
         />
@@ -143,22 +143,76 @@
               <p><strong>Tipo:</strong> {{ record.type || 'No especificado' }}</p>
               <p><strong>Género:</strong> {{ record.gender }}</p>
               <p><strong>Origen:</strong> {{ record.origin.name }}</p>
+
+              <p class="break-all text-sm text-slate-400">
+                <strong>URL del origen:</strong>
+                {{ record.origin.url || 'No disponible' }}
+              </p>
+
               <p><strong>Ubicación:</strong> {{ record.location.name }}</p>
-              <p><strong>Episodios:</strong> {{ record.episode.length }}</p>
+
+              <p class="break-all text-sm text-slate-400">
+                <strong>URL de la ubicación:</strong>
+                {{ record.location.url || 'No disponible' }}
+              </p>
+
+              <details class="rounded-lg border border-slate-700 bg-slate-800 p-3">
+                <summary class="cursor-pointer font-semibold text-green-400">
+                  Episodios ({{ record.episode.length }})
+                </summary>
+
+                <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                  @for (episodeUrl of record.episode; track episodeUrl) {
+                    <li class="break-all">
+                      {{ episodeUrl }}
+                    </li>
+                  } @empty {
+                    <li>No hay episodios disponibles.</li>
+                  }
+                </ul>
+              </details>
             }
 
             <!-- Detalles del episodio -->
             @if ('air_date' in record) {
               <p><strong>Fecha de emisión:</strong> {{ record.air_date }}</p>
               <p><strong>Episodio:</strong> {{ record.episode }}</p>
-              <p><strong>Personajes:</strong> {{ record.characters.length }}</p>
+              <details class="rounded-lg border border-slate-700 bg-slate-800 p-3">
+                <summary class="cursor-pointer font-semibold text-green-400">
+                  Personajes ({{ record.characters.length }})
+                </summary>
+
+                <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                  @for (characterUrl of record.characters; track characterUrl) {
+                    <li class="break-all">
+                      {{ characterUrl }}
+                    </li>
+                  } @empty {
+                    <li>No hay personajes disponibles.</li>
+                  }
+                </ul>
+              </details>
             }
 
             <!-- Detalles de la ubicación -->
             @if ('dimension' in record) {
               <p><strong>Tipo:</strong> {{ record.type }}</p>
               <p><strong>Dimensión:</strong> {{ record.dimension }}</p>
-              <p><strong>Residentes:</strong> {{ record.residents.length }}</p>
+              <details class="rounded-lg border border-slate-700 bg-slate-800 p-3">
+                <summary class="cursor-pointer font-semibold text-green-400">
+                  Residentes ({{ record.residents.length }})
+                </summary>
+
+                <ul class="mt-3 space-y-2 text-sm text-slate-300">
+                  @for (residentUrl of record.residents; track residentUrl) {
+                    <li class="break-all">
+                      {{ residentUrl }}
+                    </li>
+                  } @empty {
+                    <li>No hay residentes disponibles.</li>
+                  }
+                </ul>
+              </details>
             }
 
             <!-- Información común -->
