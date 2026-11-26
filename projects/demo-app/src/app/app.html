@@ -1,166 +1,73 @@
-<main class="min-h-screen bg-slate-950 text-white p-8">
-  <div class="max-w-4xl mx-auto space-y-8">
-    <h1 class="text-4xl font-bold text-green-400">
-      {{ title() }}
-    </h1>
+<main class="min-h-screen bg-slate-950 text-white">
+  <!-- Encabezado principal -->
+  <header class="border-b border-slate-800 bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <span
+        class="inline-block rounded-full border border-green-500/30 bg-green-500/10 px-4 py-1 text-sm text-green-400"
+      >
+        MULTIVERSE DATABASE
+      </span>
 
-    <p class="text-slate-400">Pruebas del componente ui-button</p>
+      <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold text-green-400">
+        {{ title() }}
+      </h1>
 
-    <!-- Variantes -->
-    <section class="space-y-4">
-      <h2 class="text-xl font-semibold">Variantes</h2>
+      <p class="mt-3 max-w-2xl text-slate-400">
+        Explora personajes, episodios y ubicaciones del multiverso de Rick and Morty desde una única
+        plataforma.
+      </p>
 
-      <div class="flex flex-wrap gap-4">
-        <ui-button label="Primary" variant="primary" />
-        <ui-button label="Secondary" variant="secondary" />
-        <ui-button label="Danger" variant="danger" />
+      <div class="mt-5 flex items-center gap-2 text-sm text-slate-400">
+        <span class="h-2 w-2 rounded-full bg-green-400"></span>
+        Rick and Morty API
       </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+    <!-- Indicadores -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <ui-card title="Recurso actual" elevation="outlined">
+        <p class="text-2xl font-bold text-green-400">
+          @switch (api.resource()) {
+            @case ('character') {
+              Personajes
+            }
+            @case ('episode') {
+              Episodios
+            }
+            @case ('location') {
+              Ubicaciones
+            }
+          }
+        </p>
+      </ui-card>
+
+      <ui-card title="Registros visibles" elevation="outlined">
+        <p class="text-2xl font-bold text-green-400">
+          {{ api.records().length }}
+        </p>
+      </ui-card>
+
+      <ui-card title="Estado de consulta" elevation="outlined">
+        @if (api.loading()) {
+          <p class="text-xl font-semibold text-yellow-400">Cargando...</p>
+        } @else if (api.error()) {
+          <p class="text-xl font-semibold text-red-400">Error</p>
+        } @else {
+          <p class="text-xl font-semibold text-green-400">Disponible</p>
+        }
+      </ui-card>
     </section>
 
-    <!-- Tamaños -->
-    <section class="space-y-4">
-      <h2 class="text-xl font-semibold">Tamaños</h2>
-
-      <div class="flex flex-wrap items-center gap-4">
-        <ui-button label="Small" size="sm" />
-        <ui-button label="Medium" size="md" />
-        <ui-button label="Large" size="lg" />
-      </div>
-    </section>
-
-    <!-- Estados -->
-    <section class="space-y-4">
-      <h2 class="text-xl font-semibold">Estados</h2>
-
-      <div class="flex flex-wrap gap-4">
-        <ui-button label="Normal" />
-        <ui-button label="Disabled" [disabled]="true" />
-        <ui-button label="Loading" [loading]="true" />
-      </div>
-    </section>
-
-    <!-- Eventos -->
-    <section class="space-y-4">
-      <h2 class="text-xl font-semibold">Eventos</h2>
-
-      <ui-button label="Presionar botón" (clicked)="onButtonClicked()" />
-
-      <p>Clics registrados: {{ clickCount() }}</p>
-    </section>
-    <!-- Pruebas del componente Card -->
-    <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-green-400">Pruebas del componente ui-card</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <ui-card
-          title="Rick Sanchez"
-          subtitle="Personaje"
-          elevation="flat"
-          (headerClicked)="onCardHeaderClicked()"
-        >
-          <p>Especie: Human</p>
-          <p>Estado: Alive</p>
-        </ui-card>
-
-        <ui-card
-          title="Morty Smith"
-          subtitle="Personaje"
-          elevation="raised"
-          (headerClicked)="onCardHeaderClicked()"
-        >
-          <p>Especie: Human</p>
-          <p>Estado: Alive</p>
-
-          <div class="mt-4">
-            <ui-button label="Ver detalles" (clicked)="onButtonClicked()" />
-          </div>
-        </ui-card>
-
-        <ui-card title="Earth (C-137)" elevation="outlined" (headerClicked)="onCardHeaderClicked()">
-          <p>Tipo: Planet</p>
-          <p>Dimensión: C-137</p>
-        </ui-card>
-      </div>
-
-      <p>Clics en encabezados: {{ headerClickCount() }}</p>
-    </section>
-    <!-- Pruebas del componente Select -->
-    <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-green-400">Pruebas del componente ui-select</h2>
-
+    <!-- Filtros -->
+    <ui-card
+      title="Explorar el multiverso"
+      subtitle="Selecciona un recurso y aplica los filtros disponibles."
+      elevation="raised"
+    >
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <ui-select
-          label="Recurso"
-          placeholder="Seleccionar recurso"
-          [options]="resourceOptions"
-          [(value)]="selectedResource"
-          (selectionChange)="onSelectChanged($event)"
-        />
-
-        <ui-select
-          label="Estado"
-          placeholder="Seleccionar estado"
-          [options]="statusOptions"
-          [(value)]="selectedStatus"
-          (selectionChange)="onSelectChanged($event)"
-        />
-
-        <ui-select label="Selector deshabilitado" [options]="resourceOptions" [disabled]="true" />
-
-        <ui-select label="Selector cargando" [loading]="true" />
-      </div>
-
-      <div class="rounded-lg bg-slate-800 p-4 space-y-2">
-        <p>Recurso seleccionado: {{ selectedResource() ?? 'Ninguno' }}</p>
-
-        <p>Estado seleccionado: {{ selectedStatus() ?? 'Ninguno' }}</p>
-
-        <p>Última selección: {{ lastSelection() }}</p>
-
-        <ui-button
-          label="Restablecer selección"
-          variant="secondary"
-          (clicked)="selectedResource.set(null); selectedStatus.set(null)"
-        />
-      </div>
-    </section>
-
-    <!-- Pruebas del componente Table -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-green-400">Pruebas del componente ui-table</h2>
-
-      <!-- Tabla con datos -->
-      <h3 class="text-xl font-semibold">Tabla con datos</h3>
-
-      <ui-table
-        [columns]="tableColumns"
-        [rows]="tableRows()"
-        (actionTriggered)="onTableAction($event)"
-      />
-
-      <p class="text-slate-300">Última acción: {{ lastTableAction() }}</p>
-
-      <!-- Estado de carga -->
-      <h3 class="text-xl font-semibold">Estado de carga</h3>
-
-      <ui-table [columns]="tableColumns" [loading]="true" />
-
-      <!-- Estado vacío -->
-      <h3 class="text-xl font-semibold">Estado vacío</h3>
-
-      <ui-table [columns]="tableColumns" [rows]="[]" emptyMessage="No se encontraron personajes" />
-
-      <!-- Estado de error -->
-      <h3 class="text-xl font-semibold">Estado de error</h3>
-
-      <ui-table [columns]="tableColumns" errorMessage="No se pudieron cargar los personajes" />
-    </section>
-
-    <!-- Datos reales de la API -->
-    <section class="space-y-4">
-      <h2 class="text-2xl font-bold text-green-400">Personajes obtenidos desde la API</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <ui-select
           label="Recurso"
           placeholder="Seleccionar recurso"
@@ -179,19 +86,41 @@
         />
       </div>
 
-      <p class="text-slate-300">Registros obtenidos: {{ api.records().length }}</p>
+      @if (api.resource() !== 'character') {
+        <p class="mt-4 text-sm text-slate-400">
+          El filtro de estado solo está disponible para personajes.
+        </p>
+      }
+    </ui-card>
 
-      <ui-table
-        [columns]="dynamicColumns()"
-        [rows]="api.records()"
-        [loading]="api.loading()"
-        [errorMessage]="api.error()"
-        emptyMessage="No se encontraron registros"
-        (actionTriggered)="onRecordAction($event)"
-      />
+    <!-- Resultados -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Resultados de búsqueda</h2>
+
+        <p class="mt-1 text-sm text-slate-400">Consulta los detalles de cada registro.</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl">
+        <ui-table
+          [columns]="dynamicColumns()"
+          [rows]="api.records()"
+          [loading]="api.loading()"
+          [errorMessage]="api.error()"
+          emptyMessage="No se encontraron registros"
+          (actionTriggered)="onRecordAction($event)"
+        />
+      </div>
     </section>
+
+    <!-- Pie de página -->
+    <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+      <p>Rick and Morty Explorer</p>
+      <p class="mt-1">Desarrollado con Angular, TypeScript y Tailwind CSS.</p>
+    </footer>
   </div>
 
+  <!-- Modal de detalles -->
   @if (selectedRecord(); as record) {
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <div
@@ -201,7 +130,6 @@
         aria-label="Detalles del registro"
       >
         <ui-card [title]="record.name" subtitle="Detalles del registro" elevation="raised">
-
           <div class="space-y-3">
             <p><strong>ID:</strong> {{ record.id }}</p>
             <p><strong>Nombre:</strong> {{ record.name }}</p>
@@ -251,45 +179,35 @@
   }
 
   <!-- Modal de confirmación de eliminación -->
-@if (recordToDelete(); as record) {
-  <div
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-  >
-    <div
-      class="w-full max-w-md"
-      role="alertdialog"
-      aria-modal="true"
-      aria-label="Confirmar eliminación"
-    >
-      <ui-card
-        title="Confirmar eliminación"
-        subtitle="Esta acción es temporal"
-        elevation="raised"
+  @if (recordToDelete(); as record) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+      <div
+        class="w-full max-w-md"
+        role="alertdialog"
+        aria-modal="true"
+        aria-label="Confirmar eliminación"
       >
-        <p class="text-slate-200">
-          ¿Estás seguro de que deseas eliminar a
-          <strong>{{ record.name }}</strong>?
-        </p>
+        <ui-card
+          title="Confirmar eliminación"
+          subtitle="Esta acción es temporal"
+          elevation="raised"
+        >
+          <p class="text-slate-200">
+            ¿Estás seguro de que deseas eliminar a
+            <strong>{{ record.name }}</strong>?
+          </p>
 
-        <p class="mt-3 text-sm text-slate-400">
-          El registro se eliminará únicamente de la lista local.
-        </p>
+          <p class="mt-3 text-sm text-slate-400">
+            El registro se eliminará únicamente de la lista local.
+          </p>
 
-        <div class="mt-6 flex justify-end gap-3">
-          <ui-button
-            label="Cancelar"
-            variant="secondary"
-            (clicked)="cancelDelete()"
-          />
+          <div class="mt-6 flex flex-wrap justify-end gap-3">
+            <ui-button label="Cancelar" variant="secondary" (clicked)="cancelDelete()" />
 
-          <ui-button
-            label="Eliminar"
-            variant="danger"
-            (clicked)="confirmDelete()"
-          />
-        </div>
-      </ui-card>
+            <ui-button label="Eliminar" variant="danger" (clicked)="confirmDelete()" />
+          </div>
+        </ui-card>
+      </div>
     </div>
-  </div>
-}
+  }
 </main>

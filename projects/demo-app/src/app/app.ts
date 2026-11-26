@@ -15,13 +15,6 @@ import { Button, Card, Select, Table } from 'ui-lib';
 
 import type { SelectOption, TableColumn, TableAction } from 'ui-lib';
 
-interface DemoCharacter {
-  id: number;
-  name: string;
-  status: string;
-  species: string;
-}
-
 @Component({
   selector: 'ui-root',
   standalone: true,
@@ -31,7 +24,15 @@ interface DemoCharacter {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App implements OnInit {
+  // Servicio de la API
+
+  /** Servicio encargado de gestionar los recursos de la API. */
   protected readonly api = inject(RickAndMorty);
+
+  // Estado de la interfaz
+
+  /** Título principal de la aplicación. */
+  protected readonly title = signal('Rick and Morty Explorer');
 
   /** Registro seleccionado para mostrar sus detalles. */
   protected readonly selectedRecord = signal<Resource | null>(null);
@@ -39,64 +40,23 @@ export class App implements OnInit {
   /** Registro pendiente de confirmación para eliminar. */
   protected readonly recordToDelete = signal<Resource | null>(null);
 
-  /** Carga los datos iniciales de la aplicación. */
-  ngOnInit(): void {
-    this.api.loadRecords();
-  }
-  protected readonly title = signal('Rick and Morty Explorer');
+  // Opciones de los filtros
 
-  protected readonly clickCount = signal(0);
-
-  protected readonly headerClickCount = signal(0);
-
-  protected readonly selectedResource = signal<string | null>(null);
-
-  protected readonly selectedStatus = signal<string | null>(null);
-
-  protected readonly lastSelection = signal('Ninguna');
-
+  /** Recursos disponibles para consultar en la API. */
   protected readonly resourceOptions: SelectOption[] = [
-    { label: 'Characters', value: 'character' },
-    { label: 'Episodes', value: 'episode' },
-    { label: 'Locations', value: 'location' },
+    { label: 'Personajes', value: 'character' },
+    { label: 'Episodios', value: 'episode' },
+    { label: 'Ubicaciones', value: 'location' },
   ];
 
+  /** Estados disponibles para filtrar personajes. */
   protected readonly statusOptions: SelectOption[] = [
-    { label: 'Alive', value: 'alive' },
-    { label: 'Dead', value: 'dead' },
-    { label: 'Unknown', value: 'unknown' },
+    { label: 'Vivo', value: 'alive' },
+    { label: 'Muerto', value: 'dead' },
+    { label: 'Desconocido', value: 'unknown' },
   ];
 
-  /** Incrementa el contador de clics del botón. */
-  onButtonClicked(): void {
-    this.clickCount.update((count) => count + 1);
-  }
-
-  /** Incrementa el contador de clics del encabezado. */
-  onCardHeaderClicked(): void {
-    this.headerClickCount.update((count) => count + 1);
-  }
-
-  /** Registra la última opción seleccionada. */
-  onSelectChanged(option: SelectOption): void {
-    this.lastSelection.set(option.label);
-  }
-  protected readonly tableColumns: TableColumn[] = [
-    { key: 'id', header: 'ID' },
-    { key: 'name', header: 'Nombre' },
-    { key: 'status', header: 'Estado' },
-    { key: 'species', header: 'Especie' },
-  ];
-
-  /** Cambia el recurso seleccionado. */
-  onResourceChanged(option: SelectOption): void {
-    this.api.setResource(option.value as ResourceType);
-  }
-
-  /** Cambia el filtro de estado. */
-  onStatusChanged(option: SelectOption): void {
-    this.api.setStatus(option.value as CharacterStatus);
-  }
+  // Columnas dinámicas
 
   /** Define las columnas según el recurso seleccionado. */
   protected readonly dynamicColumns = computed<TableColumn[]>(() => {
@@ -127,34 +87,37 @@ export class App implements OnInit {
     }
   });
 
-  protected readonly tableRows = signal<DemoCharacter[]>([
-    {
-      id: 1,
-      name: 'Rick Sanchez',
-      status: 'Alive',
-      species: 'Human',
-    },
-    {
-      id: 2,
-      name: 'Morty Smith',
-      status: 'Alive',
-      species: 'Human',
-    },
-    {
-      id: 3,
-      name: 'Summer Smith',
-      status: 'Alive',
-      species: 'Human',
-    },
-  ]);
+  // Ciclo de vida
 
-  protected readonly lastTableAction = signal('Ninguna');
-
-  /** Registra la acción realizada sobre una fila. */
-  onTableAction(event: TableAction<DemoCharacter>): void {
-    this.lastTableAction.set(`${event.action}: ${event.row.name}`);
+  /** Carga los datos iniciales de la aplicación. */
+  ngOnInit(): void {
+    this.api.loadRecords();
   }
-  /** Procesa las acciones de la tabla. */
+
+  // Gestión de filtros
+
+  /**
+   * Cambia el recurso seleccionado.
+   * @param option Opción seleccionada por el usuario.
+   */
+  onResourceChanged(option: SelectOption): void {
+    this.api.setResource(option.value as ResourceType);
+  }
+
+  /**
+   * Cambia el filtro de estado de los personajes.
+   * @param option Estado seleccionado por el usuario.
+   */
+  onStatusChanged(option: SelectOption): void {
+    this.api.setStatus(option.value as CharacterStatus);
+  }
+
+  // Gestión de acciones
+
+  /**
+   * Procesa las acciones realizadas sobre una fila de la tabla.
+   * @param event Acción y registro asociados al evento.
+   */
   onRecordAction(event: TableAction<Resource>): void {
     if (event.action === 'view') {
       this.selectedRecord.set(event.row);
@@ -175,7 +138,7 @@ export class App implements OnInit {
     this.recordToDelete.set(null);
   }
 
-  /** Elimina el registro de la lista local. */
+  /** Elimina temporalmente el registro de la lista local. */
   confirmDelete(): void {
     const record = this.recordToDelete();
 
